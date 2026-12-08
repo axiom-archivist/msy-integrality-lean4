@@ -1,0 +1,12 @@
+{
+  "challenge_module": "MSYIntegrality.Challenge",
+  "solution_module": "MSYIntegrality.Solution",
+  "theorem_names": [
+    "MSYIntegrality.irredundant_333_two_vs_three_term_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

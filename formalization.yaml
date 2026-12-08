@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two-Term vs. Three-Term Balanced-Trace Separation in a Valid Linearly Independent <3,3,3> Matrix Multiplication Scheme"
+  description: >-
+    Zero-Mathlib, module-system Lean 4.35.0 formalization of a single
+    existential theorem (MSYIntegrality.irredundant_333_two_vs_three_term_separation)
+    resolving whether 1-term Moran-Schwartz-Yuan (ISSAC 2026) matrix invariants
+    and 2-term Pullagurla (November 2026) crossed and disconnected balanced
+    trace invariants already detect all 2-adic balanced-trace obstructions on
+    valid, linearly independent bilinear matrix multiplication decompositions.
+    In MSYIntegrality/Challenge.lean, the compared theorem asserts the
+    existence of a D = 2 integer-scaled rank-30 decomposition of the <3,3,3>
+    matrix multiplication tensor (ScaledScheme 3 3 3 30) satisfying:
+    (1) all 729 Brent tensor equations (brentHolds);
+    (2) Q-linear independence of its 30 rank-1 tensor summands, certified by
+    an upper-triangular 30x30 coordinate pivot submatrix
+    (strictlyIrredundantByTriangularPivots);
+    (3) integrality of all 30 single-term MSY matrices M_r = U_r V_r W_r
+    (allSingleMSYIntegral, every entry divisible by D^3 = 8);
+    (4) integrality of all 2-term connected crossed invariants (Pullagurla
+    T1, T2, T3) and all 2-term disconnected balanced trace products
+    (allTwoTermIntegral, every scaled value divisible by D^6 = 64); and
+    (5) existence of indices (r0, r1, r2) whose scaled 3-term balanced trace
+    product tr(U_{r0} V_{r0} W_{r2}) * tr(U_{r1} V_{r1} W_{r0}) *
+    tr(U_{r2} V_{r2} W_{r1}) equals 64 (i.e., 64 / D^9 = 1/8, not in Z_(2)).
+    As a separate mathematical consequence outside the compared Lean type,
+    because balanced trace products are invariant under de Groote actions and
+    take values in Z_(2) on any Z_(2)-integral representative, this valid
+    linearly independent <3,3,3> scheme has no Z_(2)-integral equivalent in
+    its de Groote orbit even though every 1-term and 2-term balanced trace
+    invariant is an integer. The concrete witness irr333Witness and pivot
+    table irr333Pivots reside strictly inside MSYIntegrality/Solution.lean.
+  authors:
+    - "Yassir Essai"
+  responsible_maintainers:
+    - "Yassir Essai"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.SC"
+    - "cs.CC"
+    - "math.AC"
+  msc2020:
+    - "68W30"
+    - "15A69"
+
+sources:
+  - title: "Two-Term vs. Three-Term Balanced-Trace Separation in a Valid Linearly Independent <3,3,3> Matrix Multiplication Scheme"
+    type: "original-proof"
+    authors:
+      - "Yassir Essai"
+    relationship: "other"
+    note: >-
+      Original valid rank-30 linearly independent <3,3,3> separation witness
+      and zero-Mathlib Lean 4.35.0 proof showing that all 1-term MSY matrices
+      and all 2-term Pullagurla crossed and disconnected trace invariants can
+      be integers while a 3-term balanced trace invariant equals 1/8.
+  - title: "On the Integrality of Fast Matrix Multiplication Schemes"
+    type: "paper"
+    authors:
+      - "Moran"
+      - "Schwartz"
+      - "Yuan"
+    id: "arXiv:2602.13171"
+    location: "https://arxiv.org/abs/2602.13171"
+    relationship: "background"
+    note: >-
+      Introduced single-term trace invariants M_r = U_r V_r W_r to obstruct
+      integrality in de Groote orbits of fast matrix multiplication schemes
+      (ISSAC 2026).
+  - title: "AlphaEvolve's Rank-32 <2,4,5> Scheme Has No 2-Adically Integral Equivalent in Its de Groote Orbit"
+    type: "paper"
+    authors:
+      - "Pullagurla"
+    id: "doi:10.5281/zenodo.24561737"
+    location: "https://decomposition.ai/assets/papers/alphaevolve-245-2adic-obstruction-paper.pdf"
+    relationship: "background"
+    note: >-
+      Independently verified the 2-adic obstruction on AlphaEvolve's rank-32
+      <2,4,5> scheme via 2-term crossed invariants (T1, T2, T3) and posed the
+      open problem of characterizing de Groote Z- and Z_p-integrality.
+  - title: "AlphaEvolve: A coding agent for scientific and algorithmic discovery"
+    type: "paper"
+    authors:
+      - "Alexander Novikov"
+      - "Ngân Vũ"
+      - "Marvin Eisenberger"
+      - "Emilien Dupont"
+      - "Po-Sen Huang"
+      - "Adam Zsolt Wagner"
+      - "Shirokova et al."
+    location: "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+    relationship: "background"
+    note: >-
+      Discovered the rank-32 <2,4,5> bilinear algorithm over Z[1/2] that
+      motivated the 2026 integrality-obstruction literature.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The single compared Lean theorem certifies existence of a valid D = 2
+    rank-30 <3,3,3> decomposition whose 30 rank-1 tensor summands are
+    Q-linearly independent (via an upper-triangular coordinate pivot
+    submatrix), with all 1-term MSY matrices and all 2-term crossed and
+    disconnected trace invariants integral, and a scaled 3-term trace product
+    equal to 64 (1/8 over D^9 = 512). Linear independence does not by itself
+    forbid two summands sharing two proportional factor lines; no stronger
+    no-mergeable-pairs predicate is claimed as part of the compared Lean
+    theorem. De Groote orbit invariance of balanced trace products and the
+    resulting nonexistence of a Z_(2)-integral orbit representative are noted
+    separately as standard algebraic consequences outside the compared Lean
+    type. Novelty relative to unpublished work is not claimed beyond the
+    cited 2026 literature.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Claude Opus 5.5"
+      hardware: "Google Colab Pro High-RAM 8-core CPU (51 GB RAM) driven from a 4 GB RAM Chromebook"
+      spend_usd: "subscription-based"
+      notes: >-
+        Human author directed problem formulation, mathematical auditing,
+        witness design, dual independent exact verification (C++17 -Werror
+        and Python Fraction), and repository scope pruning; LLMs assisted
+        with Lean 4.35.0 proof drafting and packaging.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the separation existentially without naming the
+    internal witness irr333Witness or pivot table irr333Pivots. Rational
+    matrices over Z[1/2] are represented exactly as integer-scaled matrices
+    with explicit denominator D = 2 rather than importing Mathlib.Data.Rat.
+    strictlyIrredundantByTriangularPivots formalizes Q-linear independence of
+    the 30 rank-1 tensor summands via upper-triangular coordinate pivots
+    rather than an explicit no-mergeable-pairs predicate.
+
+alignment:
+  namespace: "MSYIntegrality"
+  statements:
+    - source: "Valid Linearly Independent <3,3,3> 2-Term vs. 3-Term Balanced-Trace Separation"
+      lean: "MSYIntegrality.irredundant_333_two_vs_three_term_separation"
+      module: "MSYIntegrality.Challenge"
+      status: "proved"
+      formal_statement: >-
+        Existential statement over ScaledScheme 3 3 3 30 asserting D = 2,
+        brentHolds S (all 729 Brent equations),
+        strictlyIrredundantByTriangularPivots S (Q-linear independence of the
+        30 rank-1 tensor summands via upper-triangular coordinate pivots),
+        allSingleMSYIntegral S (all 30 MSY matrices integral),
+        allTwoTermIntegral S (all 2-term T1/T2/T3 and disconnected trace
+        invariants integral), and existence of (r0, r1, r2) with scaled
+        3-term product tr3Scaled(r0,r0,r2) * tr3Scaled(r1,r1,r0) *
+        tr3Scaled(r2,r2,r1) = 64 (1/8 over D^9 = 512).
+      informal_proof_account: >-
+        Witnessed inside Solution.lean by irr333Witness (replacing 6 standard
+        <3,3,3> basis terms with 9 linearly independent rank-1 terms P_i, Q_i,
+        R_i) and upper-triangular pivot table irr333Pivots, with all five
+        conjuncts discharged by kernel decide (using only propext).
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on leanprover/lean4:v4.35.0 (module system) with zero Mathlib
+    dependencies, zero sorry in Solution.lean, zero native_decide, exact
+    Challenge/Solution kernel Expr equality, #print axioms equal to
+    [propext], lean --trust=0 replay, leanchecker, leanchecker --paranoid,
+    and dual-path C++17 (-Wall -Wextra -Werror) + Python Fraction exact
+    verification (drift == 0 on data/irr333_valid_fmm.txt).
